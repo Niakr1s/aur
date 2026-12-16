@@ -20,7 +20,7 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/Niakr1s/exe/archive/refs/tags/v${pkgver}.tar.gz"
 )
 sha256sums=(
-  'SKIP'
+  'af869899c943c8faa31e50aa795286a86b33f03942504509d302178ddeacd98f'
 )
 
 package() {
