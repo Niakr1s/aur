@@ -1,0 +1,30 @@
+# Maintainer: Niakr1s <pavel2188@gmail.com>
+pkgname=exe
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Launch Windows executables on Linux seamlessly"
+arch=('x86_64')
+url="https://github.com/Niakr1s/exe"
+license=('MIT')
+
+depends=(
+  'umu-launcher'
+  'jq'
+)
+
+makedepends=(
+  'make'
+)
+
+source=(
+  "${pkgname}-${pkgver}.tar.gz::https://github.com/Niakr1s/exe/archive/refs/tags/v${pkgver}.tar.gz"
+)
+sha256sums=(
+  'SKIP'
+)
+
+package() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  make DESTDIR="${pkgdir}" PREFIX=/usr install
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}
