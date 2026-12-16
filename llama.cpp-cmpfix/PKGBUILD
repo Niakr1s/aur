@@ -28,10 +28,8 @@ source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/Niakr1s/llama.cpp-cmpfix/archive/refs/tags/v${pkgver}.tar.gz"
   "llama-${_nightly}-ui.tar.gz::${upstream_url}/releases/download/${_nightly}/llama-${_nightly}-ui.tar.gz"
 )
-sha256sums=(
-  'SKIP'
-  'SKIP'
-)
+sha256sums=('9a693be1640741dde9aa95f56fec4d0e0b6b4efd4f95650de016c4d60685d6d1'
+            '5808e23802e2933cee37d8ac9a38acf1c6d1163620bb254b33df088af5956bf9')
 
 prepare() {
   cd "${srcdir}/${pkgname}-${pkgver}"
