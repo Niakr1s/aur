@@ -7,6 +7,7 @@ arch=('x86_64')
 url="https://github.com/Niakr1s/llama.cpp-cmpfix"
 upstream_url=https://github.com/ggml-org/llama.cpp
 license=('MIT')
+options=('!debug')
 
 _ui_dist_path="ui/apps/chat/dist"
 _nightly=$(curl -fsSL "${upstream_url}/releases/download/v${pkgver}/nightly-tag.txt" | tr -d '[:space:]')

@@ -6,6 +6,7 @@ pkgdesc="Launch Windows executables on Linux seamlessly"
 arch=('x86_64')
 url="https://github.com/Niakr1s/exe"
 license=('MIT')
+options=('!debug')
 
 depends=(
   'umu-launcher'
