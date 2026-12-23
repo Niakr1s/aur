@@ -1,7 +1,7 @@
 # Maintainer: Niakr1s <pavel2188@gmail.com>
 pkgname=exe
-pkgver=0.1.0
-pkgrel=4
+pkgver=0.1.1
+pkgrel=1
 pkgdesc="Launch Windows executables on Linux seamlessly"
 arch=('x86_64')
 url="https://github.com/Niakr1s/exe"
@@ -20,7 +20,7 @@ makedepends=(
 source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/Niakr1s/exe/archive/refs/tags/v${pkgver}.tar.gz"
 )
-sha256sums=('bef810111f17d75fe13d6285f1d6fc799de95db4b9b41da3908cb914d0c875f9')
+sha256sums=('d0f537584fb2c531f62715e62090b6ad388409b7602313d9d1e7cee0411773ac')
 
 package() {
   cd "${srcdir}/${pkgname}-${pkgver}"
