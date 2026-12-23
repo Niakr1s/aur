@@ -1,7 +1,7 @@
 # Maintainer: Niakr1s <pavel2188@gmail.com>
 pkgname=exe
 pkgver=0.1.0
-pkgrel=2
+pkgrel=4
 pkgdesc="Launch Windows executables on Linux seamlessly"
 arch=('x86_64')
 url="https://github.com/Niakr1s/exe"
@@ -26,4 +26,20 @@ package() {
   cd "${srcdir}/${pkgname}-${pkgver}"
   make DESTDIR="${pkgdir}" PREFIX=/usr install
   install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+
+  # Override Wine's DOSWin binfmt_misc handler (sorts before wine.conf)
+  install -dm755 "${pkgdir}/usr/lib/binfmt.d"
+  echo ':DOSWin:M::MZ::/usr/bin/exe:' >"${pkgdir}/usr/lib/binfmt.d/zz-exe.conf"
+}
+
+post_install() {
+  systemctl restart systemd-binfmt.service
+}
+
+post_upgrade() {
+  post_install
+}
+
+post_remove() {
+  systemctl restart systemd-binfmt.service
 }
